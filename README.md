@@ -16,7 +16,6 @@ It allows users to:
 
 * ✅ Book a meeting room
 * ✅ Prevent double booking (conflict handling)
-* ✅ List available rooms with time filtering
 * ✅ Cancel bookings
 * ✅ Booking history tracking
 * ✅ Email notifications (booking & cancellation)
