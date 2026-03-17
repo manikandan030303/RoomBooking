@@ -1,3 +1,9 @@
 from django.contrib import admin
+from .models import MeetingRoom
 
-# Register your models here.
+
+@admin.register(MeetingRoom)
+class MeetingRoomAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'capacity', 'is_available')
+    search_fields = ('name',)
+    list_filter = ('is_available',)
