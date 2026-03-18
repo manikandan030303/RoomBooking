@@ -64,7 +64,7 @@ class AvailableRoomsView(APIView):
                 is_cancelled=False
             ).values_list("room_id", flat=True)
 
-            rooms = rooms.exclude(id__in=booked_rooms)
+            rooms = MeetingRoom.objects.exclude(id__in=booked_rooms).only("id", "name")
 
         serializer = MeetingRoomSerializer(rooms, many=True)
 
