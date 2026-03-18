@@ -96,6 +96,7 @@ class MeetingRoomAPITest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.data), 2)
+        
     # 6. Cancel booking
     def test_cancel_booking(self):
 

@@ -6,7 +6,7 @@ from django.utils.dateparse import parse_datetime
 
 from .models import MeetingRoom, Booking, History
 from .serializers import BookingSerializer, MeetingRoomSerializer
-
+from django.conf import settings
 
 class BookRoomView(APIView):
 
@@ -34,9 +34,9 @@ class BookRoomView(APIView):
             send_mail(
                 "Meeting Room Booking Confirmation",
                 f"Room {room.name} booked from {booking.start_time} to {booking.end_time}",
-                None,
+                settings.EMAIL_HOST_USER,
                 [booking.user_email],
-                fail_silently=True
+                fail_silently=False 
             )
 
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -91,7 +91,7 @@ class CancelBookingView(APIView):
         send_mail(
             "Booking Cancelled",
             f"Your booking for {booking.room.name} has been cancelled.",
-            None,
+            settings.EMAIL_HOST_USER,
             [booking.user_email],
             fail_silently=True
         )

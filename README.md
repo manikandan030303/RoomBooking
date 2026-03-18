@@ -158,7 +158,7 @@ http://127.0.0.1:8000/admin/
 ### Optional Query Params
 
 ```
-?start_time=2026-03-20T10:00:00&end_time=2026-03-20T12:00:00
+http://127.0.0.1:8000/api/v1/meeting-rooms/available/?start_time=2026-03-20T10:00:00Z&end_time=2026-03-20T11:00:00Z
 ```
 
 ### Response
@@ -229,25 +229,6 @@ For production, configure SMTP in `settings.py`.
 python manage.py test
 ```
 
-Tests include:
-
-* Booking success
-* Booking conflict
-* Invalid time
-* Room not found
-* Available rooms filtering
-* Booking cancellation
-
----
-
-# ⚠️ Assumptions
-
-* No authentication required
-* Users can book multiple rooms
-* Timezone not enforced
-* Conflict handled via overlapping time check
-
----
 
 # 👨‍💻 Author
 
